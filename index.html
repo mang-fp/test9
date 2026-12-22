@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hologram Máu và hệ tuần hoàn (KHTN 8)</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#eaf2ff;font:15px/1.55 'Be Vietnam Pro',sans-serif;overflow:hidden}
+canvas{position:fixed;left:0;top:0;touch-action:none}
+#side{position:fixed;right:0;top:0;bottom:0;width:340px;overflow:auto;padding:18px;background:#08101c;border-left:2px solid #c8324a}
+h1{font-size:20px;font-weight:800}h2{font-size:17px;margin:14px 0 6px}
+button{font:inherit;color:inherit;background:#12213a;border:1px solid #2d4872;border-radius:6px;padding:7px 10px;margin:3px 2px;cursor:pointer;text-align:left}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.on{border-color:#ff6b7f;background:#3a1420}
+button.done::after{content:' ✓';color:#5fe0a0}
+#quiz{position:fixed;left:200px;right:380px;bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:28px;z-index:5}
+#quiz:empty{display:none}
+#quiz h2,#quiz .replay{grid-column:1/-1;margin:0;background:#08101c;padding:10px 14px;border-radius:6px}
+#quiz button{min-height:96px;font-size:19px;text-align:center}
+#quiz .replay{min-height:0;font-size:15px}
+button.hov{outline:4px solid #ffd166}
+#msg{position:fixed;left:14px;bottom:14px;max-width:420px;background:#12213a;padding:9px 13px;border-radius:6px}
+#cur{position:fixed;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ffd166;display:none;pointer-events:none;z-index:9;font-size:11px;text-align:center;line-height:28px}
+video{position:fixed;left:14px;top:14px;width:170px;transform:scaleX(-1);border-radius:8px;display:none}
+details{margin-top:14px;font-size:13px}
+@media(max-width:760px){#quiz{left:8px;right:8px;top:8px;bottom:auto;gap:8px}#side{width:100%;top:55%;border-left:0;border-top:2px solid #c8324a}#msg{bottom:46%}video{width:100px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<video id="video" playsinline muted></video>
+<div id="cur"></div>
+<div id="msg">Chỉ vào tim hoặc bấm vào một bộ phận để bắt đầu.</div>
+<aside id="side">
+  <h1>Hành trình của máu</h1>
+  <button id="cam">Bật camera cử chỉ</button>
+  <button id="holo">Chế độ: Màn hình</button>
+  <button id="full">Xem toàn thân</button>
+  <button id="reset">Học lại từ đầu</button>
+  <div id="stages"></div>
+  <div id="parts"></div>
+  <div id="info"></div>
+  <div id="quiz"></div>
+  <details open><summary>Bảng cử chỉ tay</summary>
+    ☝️ Chỉ và giữ 1 giây: phân tích bộ phận<br>
+    🖐️ Xòe tay: xoay mô hình; ở Toàn thân lướt lên/xuống để xem<br>
+    🤏 Chụm ngón, đưa lên/xuống: phóng to, thu nhỏ<br>
+    ✌️ Hai ngón: bóc tách (nhìn trong tim, lát cắt mạch)<br>
+    🤟 Ba ngón: câu hỏi gợi mở<br>
+    👍 Ngón cái: “Em đã hiểu”, mở câu hỏi<br>
+    Khi trả lời: chỉ ngón trỏ vào ô đáp án, giữ 1,5 giây<br>
+    ✊ Nắm tay: đóng câu hỏi, về toàn cảnh
+  </details>
+</aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
